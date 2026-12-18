@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block game_content %}
+<section class="game-layout dice-layout">
+  <div class="panel game-controls">
+    <div class="dice-stage">
+      <div class="dice-pair">
+        <div class="die" id="die-one" aria-label="Die showing 3"></div>
+        <div class="die" id="die-two" aria-label="Die showing 4"></div>
+      </div>
+      <strong class="dice-sum">Sum: <span id="dice-sum">7</span></strong>
+      <p class="game-message" id="dice-message" role="status" aria-live="polite">
+        Pick a prediction and roll the dice.
+      </p>
+    </div>
+
+    <fieldset class="choice-group">
+      <legend>1. Choose prediction</legend>
+      <div class="bet-grid">
+        <button class="bet-button is-selected" type="button" data-bet="low" aria-pressed="true">
+          <strong>Low</strong><span>2–6</span>          <small>15/36 · wins 1:1 net</small>
+        </button>
+        <button class="bet-button" type="button" data-bet="seven" aria-pressed="false">
+          <strong>Lucky 7</strong><span>Exact 7</span>          <small>6/36 · wins 4:1 net</small>
+        </button>
+        <button class="bet-button" type="button" data-bet="high" aria-pressed="false">
+          <strong>High</strong><span>8–12</span>          <small>15/36 · wins 1:1 net</small>
+        </button>
+      </div>
+    </fieldset>
+
+    <fieldset class="choice-group wager-group">
+      <legend>2. Wager play points</legend>
+      <div class="wager-row">
+        <button class="wager-button is-selected" type="button" data-wager="10" aria-pressed="true">10 pts</button>
+        <button class="wager-button" type="button" data-wager="25" aria-pressed="false">25 pts</button>
+        <button class="wager-button" type="button" data-wager="50" aria-pressed="false">50 pts</button>
+      </div>
+    </fieldset>
+
+    <div class="button-row button-row-large">
+      <button class="button button-primary" id="roll-one" type="button">Roll dice</button>
+      <button class="button button-secondary" id="roll-many" type="button">Simulate 50</button>
+      <button class="button button-secondary" id="roll-many-large" type="button">Simulate 10,000</button>
+    </div>
+  </div>
+
+  <section class="panel stats-panel" aria-labelledby="dice-stats-heading">
+    <div class="metric-grid dice-metrics">
+      <div class="metric-card"><span>Total rolls</span><strong id="roll-count">0</strong></div>
+      <div class="metric-card">
+        <span>Sample mean</span><strong id="sample-mean">—</strong>
+        <small>Theory: 7.00</small>
+        <small>Mode(s): <span id="dice-mode">—</span></small>
+      </div>
+      <div class="metric-card">
+        <span>Sample standard deviation</span><strong id="sample-deviation">—</strong>
+        <small>Theory: 2.42</small>
+      </div>
+      <div class="metric-card">
+        <span>Win rate (selected bet)</span><strong id="dice-win-rate">—</strong>
+        <small>Theory: <span id="dice-theory-win-rate">41.7%</span></small>
+      </div>
+      <div class="metric-card">
+        <span>Expected net per wager</span><strong id="dice-expected-net">−1.67 pts</strong>
+        <small>For the selected wager</small>
+      </div>
+      <div class="metric-card">
+        <span>Session net</span><strong id="dice-balance">0 pts</strong>
+        <small>Sum of all wager outcomes</small>
+      </div>
+    </div>
+
+    <h2 id="dice-stats-heading">Experimental vs. theoretical distribution</h2>
+    <p class="chart-note">
+      Payout labels show net profit:wager; your stake is also returned on a win. Every bet has an expected net of −1/6 of its wager (−16.7%).
+      Fair net payouts would be 1.4:1 for Low/High and 5:1 for Seven.
+    </p>
+    <div class="chart-legend">
+      <span><i class="legend-dot"></i>Your rolls</span>
+      <span><i class="legend-line legend-theory"></i>Theoretical odds</span>
+    </div>
+    <div id="dice-chart" class="distribution-chart" aria-label="Observed and theoretical dice sums"></div>
+  </section>
+</section>
+{% endblock %}
